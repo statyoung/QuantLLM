@@ -527,10 +527,14 @@ class CoSTEERRAGStrategyV2(RAGStrategy):
                 # finally add embedding related knowledge
                 knowledge_base_success_task_list = list(self.knowledgebase.success_task_to_knowledge_dict)
 
-                similarity = calculate_embedding_distance_between_str_list(
-                    [target_task_information],
-                    knowledge_base_success_task_list,
-                )[0]
+                try:
+                    similarity = calculate_embedding_distance_between_str_list(
+                        [target_task_information],
+                        knowledge_base_success_task_list,
+                    )[0]
+                except RuntimeError:
+                    logger.warning("Embedding model not configured; skipping embedding-based knowledge retrieval.")
+                    continue
                 similar_indexes = sorted(
                     range(len(similarity)),
                     key=lambda i: similarity[i],

@@ -17,8 +17,17 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
 ]
 description = "QuantaAlpha - LLM-Driven Alpha Factor Mining Agent"
+dependencies = [
+  "pykrx",
+  "pandas",
+  "tqdm",
+  "requests",
+  "urllib3",
+  "tables",
+  "setuptools",
+  "python-dotenv",
+]
 dynamic = [
-  "dependencies",
   "optional-dependencies",
   "version",
 ]
@@ -43,8 +52,6 @@ issue = "https://github.com/QuantaAlpha/quantaalpha/issues"
 packages = {find = {where = ["."]}}
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
-
 [tool.setuptools.dynamic.optional-dependencies]
 docs = {file = ["requirements/docs.txt"]}
 
